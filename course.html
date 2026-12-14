@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guides</title>
+  <!-- Pinned editor library: CodeMirror 5.65.21 (MIT), saved locally in vendor/ -->
+  <link rel="stylesheet" href="vendor/codemirror-5.65.21/codemirror.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- The shared shell for every course. Open as course.html?course=javascript or ?course=python.
+       Brand text and the "When Claude is down" link are set by js/app.js from js/registry.js. -->
+  <header class="topbar">
+    <a class="brand" href="#/" id="brand"></a>
+    <nav class="topnav" id="topnav" aria-label="Main">
+      <a href="#/">Course map</a>
+      <a href="#/cheatsheets">Cheat sheets</a>
+      <a href="#/glossary">Glossary</a>
+      <a href="#/claude-down" id="nav-claude-down">When Claude is down</a>
+      <a href="index.html">All guides</a>
+    </nav>
+    <div class="topbar-tools">
+      <!-- The menu button opens and closes the nav above, at every screen width (js/app.js). -->
+      <button type="button" id="menu-toggle" class="btn btn-quiet menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="topnav">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="footer">
+    <button type="button" class="btn btn-quiet" id="export-btn">Export progress</button>
+    <label class="btn btn-quiet" for="import-file">Import progress</label>
+    <input type="file" id="import-file" accept="application/json,.json" class="visually-hidden">
+    <a href="#/selftest" class="footer-link">Course self-test</a>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Editor library (pinned version, local copy). Each course adds its own language mode. -->
+  <script src="vendor/codemirror-5.65.21/codemirror.js"></script>
+  <script src="vendor/codemirror-5.65.21/matchbrackets.js"></script>
+  <script src="vendor/codemirror-5.65.21/runmode.js"></script>
+
+  <!-- Plain scripts (no ES modules, no build step). boot.js loads the course's files, then the shell. -->
+  <script src="js/md.js"></script>
+  <script src="js/registry.js"></script>
+  <script src="js/course.js"></script>
+  <script src="js/boot.js"></script>
+</body>
+</html>

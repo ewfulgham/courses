@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guides</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">Guides</a>
+  </header>
+
+  <!-- Home page: one card with a button per course (guide) in js/registry.js. Each card links to
+       course.html?course=<id>. Progress shown here is read from that course's own saved data. -->
+  <main id="main" tabindex="-1">
+    <h1>Guides</h1>
+    <p class="unit-meta">Pick a guide. Each one keeps its own saved progress, in this browser.</p>
+    <div id="course-list"></div>
+  </main>
+
+  <script src="js/md.js"></script>
+  <script src="js/registry.js"></script>
+  <script>
+    (function () {
+      const esc = JSC.md.escapeHtml;
+      const fromDisk = location.protocol === "file:";
+
+      // Read a course's saved progress without loading the course.
+      function progressOf(course) {
+        try {
+          const data = JSON.parse(localStorage.getItem(course.storageKey) || "null");
+          if (!data) return null;
+          const done = Object.keys(data.completed || {}).length;
+          const last = data.last && data.last.lesson ? data.last.lesson : null;
+          if (!done && !last) return null; // opened, but nothing started yet
+          return { done: done, last: last };
+        } catch (err) {
+          console.warn("Could not read saved progress for " + course.id + ":", err);
+          return null;
+        }
+      }
+
+      document.getElementById("course-list").innerHTML = JSC.registry.map(function (c) {
+        const p = progressOf(c);
+        const status = p
+          ? p.done + " lesson" + (p.done === 1 ? "" : "s") + " done" + (p.last ? " · last open: " + esc(p.last) : "")
+          : "Not started";
+        const blocked = fromDisk && c.needsServer;
+        return '<div class="continue-card">' +
+          "<h2>" + esc(c.title) + "</h2>" +
+          "<p>" + esc(c.blurb) + "</p>" +
+          '<p class="unit-meta">' + status + "</p>" +
+          (blocked
+            ? "<p>This course can't run from a double-clicked file. In a terminal, run <code>cd ~/Projects/courses &amp;&amp; python3 -m http.server 8780 --bind 127.0.0.1</code> then open <code>http://localhost:8780</code></p>"
+            : '<a class="btn btn-big" href="course.html?course=' + encodeURIComponent(c.id) + '">' + (p ? "Continue" : "Start") + "</a>") +
+          "</div>";
+      }).join("");
+    })();
+  </script>
+</body>
+</html>
