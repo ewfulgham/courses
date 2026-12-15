@@ -154,6 +154,15 @@ li { margin: 0.25em 0; }
   text-decoration: none;
 }
 .brand span { font-size: 0.9rem; color: var(--accent); margin-left: 0.3em; }
+/* "‹ Courses": back to the list of courses, left of the course name. */
+.home-link {
+  display: flex; align-items: center; gap: 0.1rem;
+  min-height: 44px; padding-right: 0.8rem;
+  border-right: 2px dashed var(--line);
+  color: var(--muted); text-decoration: none; font-size: 0.95rem; white-space: nowrap;
+}
+.home-link svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.home-link:hover { color: var(--accent); }
 /* The top bar stays at the top of the window while the page scrolls. */
 .topbar {
   position: sticky;
@@ -255,6 +264,11 @@ main:focus { outline: none; }
 .unit-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
 .unit-head h2 { margin: 0.4em 0 0.2em; }
 .unit-meta { color: var(--muted); font-size: 0.85rem; }
+/* Home page: progress bar under each course card. */
+.home-progress { display: flex; align-items: center; gap: 0.7rem; margin: -0.4rem 0.3rem 1.6rem; color: var(--muted); font-size: 0.9rem; }
+.home-progress .bar { flex: 1; height: 8px; border-radius: 99px; border: 1px solid var(--line); overflow: hidden; }
+.home-progress .bar span { display: block; height: 100%; background: var(--accent); }
+.home-progress b { color: var(--accent); font-variant-numeric: tabular-nums; }
 .unit-links { margin-left: auto; font-size: 0.85rem; }
 .lesson-list { list-style: none; padding: 0; margin: 0.4rem 0 0; }
 .lesson-list li { margin: 0; }
@@ -561,6 +575,8 @@ details.ref-section summary { cursor: pointer; font-weight: 700; padding: 0.3rem
   .topbar-tools { gap: 0.35rem; }
   .topbar-tools .btn { font-size: 0.8rem; padding: 0.35em 0.6em; white-space: nowrap; }
   .topnav { right: 0.8rem; }
+  .home-link { padding-right: 0.5rem; }
+  .home-link span { display: none; }   /* arrow only on phones */
 }
 
 @media (max-width: 360px) {

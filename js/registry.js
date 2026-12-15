@@ -9,6 +9,8 @@
    bridgeLabel   heading on the "bridge" box, for lessons that have one (a lesson's bridge is optional)
    stopButton    show a Stop button next to Run (for runners that can't stop a loop themselves)
    needsServer   true when the course can't run from file:// (double-click)
+   icon          the course's tab icon; touchIcon is its iPhone Home Screen icon
+   lessonCount   number of lessons, for the % on the home page (the self-test checks it)
    isLog(entry)  which output entries count as printed lines in the self-test
    scripts       loaded in this order, before the shared shell starts:
                  editor mode, outline, lessons, extras, then the code runner
@@ -24,6 +26,9 @@ JSC.registry = [
     brandSub: "",
     blurb: "Build a family dashboard in the browser: lists, a pantry, checklists and timers.",
     storageKey: "jsc-progress-v1",
+    icon: "courses/javascript/favicon.svg",
+    touchIcon: "courses/javascript/apple-touch-icon.png",
+    lessonCount: 60,
     exportPrefix: "js-course-progress-",
     editor: { mode: "javascript", indent: 2 },
     outputLabel: "Console",
@@ -58,6 +63,9 @@ JSC.registry = [
     brandSub: "",
     blurb: "Build a site checker that reads JSON, calls an API and stores results in a database.",
     storageKey: "pyc-progress-v1",
+    icon: "courses/python/favicon.svg",
+    touchIcon: "courses/python/apple-touch-icon.png",
+    lessonCount: 48,
     exportPrefix: "python-course-progress-",
     editor: { mode: "python", indent: 4 },
     outputLabel: "Output",

@@ -95,6 +95,11 @@ window.JSC = window.JSC || {};
 
   async function runAll(onRow) {
     const all = [];
+    // The home page's % uses lessonCount from js/registry.js: it must match the lessons built.
+    const built = JSC.course.order.filter(function (id) { return JSC.course.lessons[id]; }).length;
+    const countRow = { lesson: "course", what: "lessonCount in registry matches lessons built", ok: JSC.config.lessonCount === built,
+      detail: "registry says " + JSC.config.lessonCount + ", built " + built };
+    all.push(countRow); onRow && onRow(countRow);
     for (const id of JSC.course.order) {
       const lesson = JSC.course.lessons[id];
       if (!lesson) continue;

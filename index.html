@@ -51,6 +51,12 @@
           ? p.done + " lesson" + (p.done === 1 ? "" : "s") + " done" + (p.last ? " · last open: " + esc(p.last) : "")
           : "Not started";
         const blocked = fromDisk && c.needsServer;
+        // Bar and percentage under the card, once a lesson is finished.
+        const pct = p && c.lessonCount ? Math.min(100, Math.round(p.done / c.lessonCount * 100)) : 0;
+        const bar = p && p.done && c.lessonCount
+          ? '<div class="home-progress"><span class="bar" role="progressbar" aria-label="' + esc(c.title) + ' progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></span>' +
+            '<span><b>' + pct + '%</b> · ' + p.done + ' of ' + c.lessonCount + ' lessons</span></div>'
+          : "";
         return '<div class="continue-card">' +
           "<h2>" + esc(c.title) + "</h2>" +
           "<p>" + esc(c.blurb) + "</p>" +
@@ -58,7 +64,7 @@
           (blocked
             ? "<p>This course can't run from a double-clicked file. In a terminal, run <code>cd ~/Projects/courses &amp;&amp; python3 -m http.server 8780 --bind 127.0.0.1</code> then open <code>http://localhost:8780</code></p>"
             : '<a class="btn btn-big" href="course.html?course=' + encodeURIComponent(c.id) + '">' + (p ? "Continue" : "Start") + "</a>") +
-          "</div>";
+          "</div>" + bar;
       }).join("");
     })();
   </script>

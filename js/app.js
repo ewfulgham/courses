@@ -15,6 +15,10 @@ window.JSC = window.JSC || {};
   const config = JSC.config;
 
   /* ---------- This course's name in the header ---------- */
+  // Each course has its own tab icon and Home Screen icon (course.html starts with the Courses ones).
+  if (config.icon) document.querySelector('link[rel="icon"]').href = config.icon;
+  if (config.touchIcon) document.querySelector('link[rel="apple-touch-icon"]').href = config.touchIcon;
+
   const brand = document.getElementById("brand");
   brand.textContent = config.brand;
   // The small yellow name after the brand is optional: a course with no brandSub shows none.
