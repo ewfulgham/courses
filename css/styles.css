@@ -217,10 +217,19 @@ main:focus { outline: none; }
 }
 .footer-link { color: var(--muted); margin-left: 1rem; }
 /* Sync between devices (js/sync.js): its own row under Export / Import. */
-.sync-box { flex-basis: 100%; display: flex; gap: 0.6rem; align-items: center; justify-content: center; flex-wrap: wrap; color: var(--muted); }
+/* Menu: Export, Import and sync, under the page links. */
+.menu-tools { display: flex; flex-direction: column; gap: 0.2rem; margin-top: 0.4rem; padding-top: 0.5rem; border-top: 2px dashed var(--line); }
+.menu-item, .sync-box .btn {
+  font: inherit; color: var(--text); background: none; border: 0; border-radius: 0;
+  padding: 0.45em 0; text-align: left; cursor: pointer; border-bottom: 2px solid transparent;
+}
+.menu-item:hover, .sync-box .btn:hover { border-bottom-color: var(--accent); }
+.menu-item:focus-visible, .sync-box .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sync-box { display: flex; flex-direction: column; color: var(--muted); }
 .sync-box:empty { display: none; }
+.sync-note { font-size: 0.8rem; line-height: 1.35; overflow-wrap: anywhere; }
 .sync-note b { color: var(--chalk); font-weight: 600; }
-.sync-error { flex-basis: 100%; text-align: center; color: var(--bad); }
+.sync-error { color: var(--bad); }
 
 /* ---------- Buttons ---------- */
 .btn {

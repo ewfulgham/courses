@@ -24,6 +24,13 @@
       <a href="#/glossary">Glossary</a>
       <a href="#/claude-down" id="nav-claude-down">When Claude is down</a>
       <a href="./">All courses</a>
+      <!-- Your progress: backup files and sync between devices (js/app.js, js/sync.js). -->
+      <div class="menu-tools">
+        <button type="button" class="menu-item" id="export-btn">Export</button>
+        <label class="menu-item" for="import-file">Import</label>
+        <input type="file" id="import-file" accept="application/json,.json" class="visually-hidden">
+        <div id="sync-box" class="sync-box" aria-live="polite"></div>
+      </div>
     </nav>
     <div class="topbar-tools">
       <!-- The menu button opens and closes the nav above, at every screen width (js/app.js). -->
@@ -36,11 +43,7 @@
   <main id="main" tabindex="-1"></main>
 
   <footer class="footer">
-    <button type="button" class="btn btn-quiet" id="export-btn">Export progress</button>
-    <label class="btn btn-quiet" for="import-file">Import progress</label>
-    <input type="file" id="import-file" accept="application/json,.json" class="visually-hidden">
     <a href="#/selftest" class="footer-link">Course self-test</a>
-    <div id="sync-box" class="sync-box" aria-live="polite"></div>
   </footer>
 
   <div id="toast" role="status" aria-live="polite"></div>

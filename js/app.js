@@ -43,9 +43,10 @@ window.JSC = window.JSC || {};
   menuBtn.addEventListener("click", function () {
     setMenu(!topnav.classList.contains("open"));
   });
-  // Close after picking a link, on Escape, and on a click anywhere else.
+  // Close after picking a link or button, on Escape, and on a click anywhere else.
+  // (Not on "Import": that label opens the file picker.)
   topnav.addEventListener("click", function (e) {
-    if (e.target.closest("a")) setMenu(false);
+    if (e.target.closest("a, button")) setMenu(false);
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && topnav.classList.contains("open")) {
