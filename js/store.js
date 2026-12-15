@@ -106,6 +106,10 @@ window.JSC = window.JSC || {};
     };
   }
 
+  // Called after every save (js/sync.js uses this to send changes to your account).
+  const saveListeners = [];
+  function onSave(fn) { saveListeners.push(fn); }
+
   let saveTimer = null;
   function save() {
     clearTimeout(saveTimer);
@@ -119,6 +123,9 @@ window.JSC = window.JSC || {};
       console.error("Could not save progress:", err);
       JSC.toast && JSC.toast("Could not save progress. Use Export as a backup.");
     }
+    saveListeners.forEach(function (fn) {
+      try { fn(); } catch (err) { console.error("Save listener failed:", err); }
+    });
   }
   window.addEventListener("beforeunload", saveNow);
 
@@ -161,6 +168,10 @@ window.JSC = window.JSC || {};
     saveNow: saveNow,
     exportJson: exportJson,
     importJson: importJson,
-    reset: reset
+    reset: reset,
+    onSave: onSave,
+    // For js/sync.js: the same checks an imported file goes through.
+    cleanLesson: cleanLesson,
+    normalize: normalize
   };
 })();

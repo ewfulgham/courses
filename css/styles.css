@@ -216,6 +216,11 @@ main:focus { outline: none; }
   font-size: 0.8rem;
 }
 .footer-link { color: var(--muted); margin-left: 1rem; }
+/* Sync between devices (js/sync.js): its own row under Export / Import. */
+.sync-box { flex-basis: 100%; display: flex; gap: 0.6rem; align-items: center; justify-content: center; flex-wrap: wrap; color: var(--muted); }
+.sync-box:empty { display: none; }
+.sync-note b { color: var(--chalk); font-weight: 600; }
+.sync-error { flex-basis: 100%; text-align: center; color: var(--bad); }
 
 /* ---------- Buttons ---------- */
 .btn {

@@ -5,7 +5,7 @@
   const config = JSC.config;
   if (!config) {
     // No course, or a name that isn't in js/registry.js: go to the home page.
-    location.replace("index.html");
+    location.replace("./");
     return;
   }
 
@@ -15,7 +15,13 @@
     "js/lesson.js",
     "js/pages.js",
     "js/selftest.js",
-    "js/app.js"
+    "js/app.js",
+    // Sync between devices (Firebase, pinned local copy). Optional: the course works without it.
+    "vendor/firebase-10.12.2/firebase-app-compat.js",
+    "vendor/firebase-10.12.2/firebase-auth-compat.js",
+    "vendor/firebase-10.12.2/firebase-database-compat.js",
+    "js/firebase-config.js",
+    "js/sync.js"
   ];
 
   config.scripts.concat(shell).forEach(function (src) {

@@ -110,6 +110,12 @@ window.JSC = window.JSC || {};
     lastRoute = [page, parts[1]];
   }
 
+  // js/sync.js calls this when progress arrives from another device: the course map
+  // redraws, but an open lesson is left alone so nothing jumps while you type.
+  JSC.refreshMap = function () {
+    if (!location.hash.replace(/^#\/?/, "")) JSC.pages.map(main);
+  };
+
   /* ---------- Finishing lessons and units ---------- */
   function finishLesson(id) {
     const st = JSC.store.state;
