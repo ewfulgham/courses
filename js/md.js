@@ -3,7 +3,7 @@
    - paragraphs (blank line between)
    - ```js fenced code blocks```
    - "- " bullet lists, "1. " numbered lists
-   - "> " callouts, "!bridge " / "!note " boxes
+   - "> " callouts, "!note " boxes
    - inline: `code`, **bold**, *italic*, [text](url), [[glossary term]] or [[term|label]]
 */
 window.JSC = window.JSC || {};
@@ -82,7 +82,7 @@ window.JSC = window.JSC || {};
         out.push("<blockquote>" + render(buf.join("\n")) + "</blockquote>");
         continue;
       }
-      const box = line.match(/^!(bridge|note) (.*)$/);
+      const box = line.match(/^!(note) (.*)$/);
       if (box) {
         out.push('<div class="callout ' + box[1] + '">' + render(box[2].replace(/\\n/g, "\n")) + "</div>");
         i++;
@@ -96,7 +96,7 @@ window.JSC = window.JSC || {};
         continue;
       }
       const buf = [];
-      while (i < lines.length && !/^\s*$/.test(lines[i]) && !/^(```|- |> |!bridge |!note |#{2,4} |\d+\. )/.test(lines[i])) {
+      while (i < lines.length && !/^\s*$/.test(lines[i]) && !/^(```|- |> |!note |#{2,4} |\d+\. )/.test(lines[i])) {
         buf.push(lines[i]);
         i++;
       }

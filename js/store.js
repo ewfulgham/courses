@@ -3,7 +3,6 @@
    Shape:
    {
      version: 1,
-     theme: "dark" | "light",                 // old field, no longer used: theme is app-wide now
      last: { lesson: "1.3", step: 4 },          // where you left off
      completed: { "1.1": "2026-12-09T..." },     // finished lessons
      badges: { "1": "2026-12-09T..." },          // finished units
@@ -27,7 +26,7 @@ window.JSC = window.JSC || {};
   const KEY = JSC.config.storageKey;
 
   function fresh() {
-    return { version: 1, theme: null, last: null, completed: {}, badges: {}, missed: [], lessons: {} };
+    return { version: 1, last: null, completed: {}, badges: {}, missed: [], lessons: {} };
   }
 
   let state = load();
@@ -96,7 +95,6 @@ window.JSC = window.JSC || {};
     const last = data.last;
     return {
       version: 1,
-      theme: null,
       last: isObj(last) && typeof last.lesson === "string" && LESSON_ID.test(last.lesson) && isStep(last.step)
         ? { lesson: last.lesson, step: last.step } : null,
       completed: pick(data.completed, function (k) { return LESSON_ID.test(k); }, isDate),
@@ -127,7 +125,13 @@ window.JSC = window.JSC || {};
       try { fn(); } catch (err) { console.error("Save listener failed:", err); }
     });
   }
+  // Save when leaving the page. iPhone Safari and Home Screen apps often skip
+  // beforeunload, so also save on pagehide and when the page goes to the background.
   window.addEventListener("beforeunload", saveNow);
+  window.addEventListener("pagehide", saveNow);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") saveNow();
+  });
 
   function lesson(id) {
     if (!state.lessons[id]) {

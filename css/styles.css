@@ -371,8 +371,6 @@ a.lesson-link:hover { background: var(--panel-2); }
   margin: 0.8rem 0;
   font-size: 0.92rem;
 }
-.callout.bridge { border-color: var(--nick); }
-.callout.bridge::before { content: var(--bridge-label, "From what you know"); display: block; font-weight: 700; color: var(--nick); font-size: 0.8rem; }
 .callout.note::before { content: "Note"; display: block; font-weight: 700; color: var(--accent); font-size: 0.8rem; }
 .md blockquote { margin: 0.8rem 0; padding: 0.4rem 1rem; border-left: 4px solid var(--zoe); background: var(--panel); border-radius: 0 8px 8px 0; }
 .md blockquote p { margin: 0.2em 0; }

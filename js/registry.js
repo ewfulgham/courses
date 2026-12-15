@@ -6,7 +6,6 @@
    exportPrefix  start of the file name for Export progress
    editor        CodeMirror mode and indent size
    outputLabel   heading above the output panel
-   bridgeLabel   heading on the "bridge" box, for lessons that have one (a lesson's bridge is optional)
    stopButton    show a Stop button next to Run (for runners that can't stop a loop themselves)
    needsServer   true when the course can't run from file:// (double-click)
    icon          the course's tab icon; touchIcon is its iPhone Home Screen icon
@@ -32,7 +31,6 @@ JSC.registry = [
     exportPrefix: "js-course-progress-",
     editor: { mode: "javascript", indent: 2 },
     outputLabel: "Console",
-    bridgeLabel: "From what you know",   // unused: lessons have no bridge box now
     stopButton: false,
     needsServer: false,
     isLog: function (e) { return !/^Uncaught /.test(e.text); },
@@ -69,7 +67,6 @@ JSC.registry = [
     exportPrefix: "python-course-progress-",
     editor: { mode: "python", indent: 4 },
     outputLabel: "Output",
-    bridgeLabel: "From what you know",   // unused: Python lessons have no bridge box
     stopButton: true,
     needsServer: true,
     isLog: function (e) { return e.type === "log"; },

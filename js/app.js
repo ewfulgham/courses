@@ -28,8 +28,6 @@ window.JSC = window.JSC || {};
     brandSub.textContent = config.brandSub;
     brand.appendChild(brandSub);
   }
-  // The bridge box label ("From JavaScript / PHP") is drawn by CSS from this variable.
-  document.documentElement.style.setProperty("--bridge-label", JSON.stringify(config.bridgeLabel));
   // Hide the link when this course has no "When Claude is down" page.
   if (!JSC.claudeDown) document.getElementById("nav-claude-down").hidden = true;
 

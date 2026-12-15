@@ -22,6 +22,8 @@ window.JSC = window.JSC || {};
    * }
    */
   function playground(opts) {
+    // A runner that loads slowly (Python) starts loading as soon as an editor appears.
+    if (JSC.sandbox && JSC.sandbox.warm) JSC.sandbox.warm();
     const root = document.createElement("div");
     root.className = "playground";
     root.innerHTML =
@@ -145,6 +147,8 @@ window.JSC = window.JSC || {};
     // so running again acts like reloading the page. Reset clears it.
     let storage = null;
     function runNow() {
+      // Save what's in the editor first, in case this code hangs the tab.
+      JSC.store.saveNow();
       if (current && !opts.html) current.stop();
       clearConsole();
       runBtn.disabled = true;

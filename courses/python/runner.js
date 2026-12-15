@@ -2,6 +2,8 @@
    Your code runs in Pyodide (real CPython, compiled to WebAssembly) inside a Web Worker.
    See py-worker.js (the worker) and harness.py (the Python side), next to this file.
    - The worker has no access to the course page or its saved progress.
+   - Python (about 13.5 MB) starts loading when the first code editor appears (warm()),
+     or at the first Run, not on pages without code such as the map or glossary.
    - Runs go one at a time through the same worker.
    - If a run takes over 5 seconds, or you press Stop, the worker is terminated and a
      fresh one starts. That is the only sure way to end an infinite loop.
@@ -90,6 +92,7 @@ window.JSC = window.JSC || {};
 
   function start(job) {
     if (job.done) return;
+    if (!ready) spawn();
     return ready.then(function () {
       if (job.done) return;
       active = job;
@@ -142,7 +145,8 @@ window.JSC = window.JSC || {};
     })();
   }
 
-  spawn(); // start loading Python right away, so the first Run is quick
+  // Start loading Python early (when a code editor appears), so the first Run is quick.
+  function warm() { if (!ready) spawn(); }
 
-  JSC.sandbox = { run: run, isReady: function () { return isReady; } };
+  JSC.sandbox = { run: run, warm: warm, isReady: function () { return isReady; } };
 })();

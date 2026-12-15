@@ -197,8 +197,7 @@ window.JSC = window.JSC || {};
       (lesson.idea.html ? '<div class="console-label">HTML</div><pre class="code-sample html-sample"><code>' + esc(lesson.idea.html) + "</code></pre>" +
         '<div class="console-label">JavaScript</div>' : "") +
       (lesson.idea.example ? '<pre class="code-sample"><code>' + esc(lesson.idea.example) + "</code></pre>" : "") +
-      (lesson.idea.after ? '<div class="md">' + md(lesson.idea.after) + "</div>" : "") +
-      (lesson.bridge ? '<div class="callout bridge"><div class="md">' + md(lesson.bridge) + "</div></div>" : "");
+      (lesson.idea.after ? '<div class="md">' + md(lesson.idea.after) + "</div>" : "");
   }
 
   function stepTry(lesson, lp, body) {
@@ -327,7 +326,10 @@ window.JSC = window.JSC || {};
 
   /* ---------- Page ---------- */
   function render(main, lessonId, stepArg) {
-    const lesson = JSC.course.lessons[lessonId];
+    // Only real lesson ids like 1.3 (so an address like #/lesson/__proto__ can't reach
+    // built-in object properties).
+    const known = /^\d+\.\d+$/.test(lessonId || "") && Object.prototype.hasOwnProperty.call(JSC.course.lessons, lessonId);
+    const lesson = known ? JSC.course.lessons[lessonId] : null;
     if (!lesson) {
       main.innerHTML = "<h1>Coming soon</h1><p>Lesson " + esc(lessonId) + " is not built yet.</p><p><a href=\"#/\">Back to the course map</a></p>";
       return;

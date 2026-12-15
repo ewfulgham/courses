@@ -42,7 +42,33 @@ const ready = (async function () {
   });
 })();
 
-ready.then(
+// Lesson code can reach the worker's JavaScript (Pyodide's `js` module). Once Python and
+// the course files are loaded, take away the browser's storage and network tools, so
+// pasted code can't read this site's saved data or sign-in (kept in IndexedDB), start a
+// fresh worker that still has them, or send anything to another site.
+const LOCKED = ["indexedDB", "caches", "fetch", "XMLHttpRequest", "WebSocket", "EventSource",
+  "WebTransport", "Worker", "SharedWorker", "BroadcastChannel", "importScripts"];
+function lockDown() {
+  let proto = Object.getPrototypeOf(self);
+  while (proto && proto !== Object.prototype) {
+    LOCKED.forEach(function (name) {
+      if (Object.prototype.hasOwnProperty.call(proto, name)) delete proto[name];
+    });
+    proto = Object.getPrototypeOf(proto);
+  }
+  LOCKED.forEach(function (name) {
+    Object.defineProperty(self, name, { value: undefined, writable: false, configurable: false });
+  });
+  if (self.navigator) {
+    ["storage", "locks", "serviceWorker"].forEach(function (name) {
+      Object.defineProperty(self.navigator, name, { value: undefined, writable: false, configurable: false });
+    });
+  }
+}
+
+// Runs wait for this, so no lesson code ever runs before the lock-down.
+const locked = ready.then(lockDown);
+locked.then(
   function () { self.postMessage({ kind: "ready" }); },
   function (err) { self.postMessage({ kind: "fatal", message: String(err && err.message || err) }); }
 );
@@ -51,7 +77,7 @@ self.onmessage = async function (e) {
   const msg = e.data;
   if (!msg || msg.type !== "run") return;
   try {
-    await ready;
+    await locked;
   } catch (err) {
     return; // "fatal" was already sent
   }

@@ -104,7 +104,27 @@
       up.meta = { v: m, t: t };
     }
     saveStamps(stamps);
+    queue(up);
+  });
+
+  // Changes are stamped at once (above) but sent at most every few seconds, so typing in
+  // an editor doesn't send the whole lesson after every pause. Leaving the page sends now.
+  const SEND_WAIT_MS = 3000;
+  let pending = {}, sendTimer = null;
+  function queue(up) {
+    Object.assign(pending, up);
+    if (!sendTimer && Object.keys(pending).length) sendTimer = setTimeout(flush, SEND_WAIT_MS);
+  }
+  function flush() {
+    clearTimeout(sendTimer);
+    sendTimer = null;
+    const up = pending;
+    pending = {};
     send(up);
+  }
+  window.addEventListener("pagehide", flush);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") flush();
   });
 
   function send(up) {

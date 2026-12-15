@@ -21,7 +21,7 @@
 window.JSC = window.JSC || {};
 
 (function () {
-  /* ---------- Loop guard: adds __jscLoopGuard(); at the start of every loop body ---------- */
+  /* ---------- Loop guard: adds __jscLoopGuard(); at the start of every loop body (or, with no { } body, to the loop's condition) ---------- */
   function instrumentLoops(code) {
     let out = "";
     let i = 0;
@@ -53,6 +53,31 @@ window.JSC = window.JSC || {};
     }
 
     // From an opening "(" return the index just after its matching ")".
+    // while (cond)  becomes  while (__jscLoopGuard(), (cond))
+    // for (a; b; c) becomes  for (a; __jscLoopGuard(), (b); c)   (an empty b means true)
+    // for...of and for...in are left alone: they always end.
+    function guardHeader(word, open, close) {
+      const inner = code.slice(open + 1, close - 1);
+      if (word === "while") return "(__jscLoopGuard(), (" + inner + "))";
+      const semis = [];
+      let depth = 0;
+      let j = open + 1;
+      while (j < close - 1) {
+        const c = code[j];
+        if (c === '"' || c === "'" || c === "`") { j = skipString(j); continue; }
+        if (isCommentStart(j)) { j = skipComment(j); continue; }
+        if (c === "(" || c === "[" || c === "{") depth++;
+        else if (c === ")" || c === "]" || c === "}") depth--;
+        else if (c === ";" && depth === 0) semis.push(j);
+        j++;
+      }
+      if (semis.length !== 2) return null;
+      const init = code.slice(open + 1, semis[0]);
+      const test = code.slice(semis[0] + 1, semis[1]);
+      const update = code.slice(semis[1] + 1, close - 1);
+      return "(" + init + "; __jscLoopGuard(), (" + (test.trim() || "true") + ");" + update + ")";
+    }
+
     function skipParens(start) {
       let depth = 0;
       let j = start;
@@ -99,8 +124,20 @@ window.JSC = window.JSC || {};
           let k = skipSpace(j);
           if (word !== "do") {
             if (code[k] !== "(") { out += code.slice(i, k); i = k; continue; }
+            const open = k;
             k = skipParens(k);
+            const close = k; // just after ")"
             k = skipSpace(k);
+            // No { } body, e.g. while (true) x++;  or  for (;;);  or the while of do...while:
+            // put the guard in the loop's condition instead, since the body has no start to mark.
+            if (code[k] !== "{") {
+              const guarded = guardHeader(word, open, close);
+              if (guarded !== null) {
+                out += code.slice(i, open) + guarded;
+                i = close;
+                continue;
+              }
+            }
           }
           if (code[k] === "{") {
             out += code.slice(i, k + 1) + "__jscLoopGuard();";
