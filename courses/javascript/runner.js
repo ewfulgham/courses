@@ -563,7 +563,7 @@ window.JSC = window.JSC || {};
   const BASE_STYLE =
     "body{margin:0;padding:12px 16px;background:#18191a;color:#f1efe6;" +
     "font:18px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}" +
-    "h1,h2,h3{font-family:'Cabin Sketch','Comic Sans MS',cursive;color:#f6f4ea}" +
+    "h1,h2,h3{color:#f6f4ea}" +
     "button{font:inherit}";
 
   // Shared chalkboard styles for page previews (Unit 4 on), so lessons look like HQ.
@@ -577,12 +577,6 @@ window.JSC = window.JSC || {};
     "input{font:inherit;padding:4px 8px;border-radius:8px;border:2px solid rgba(241,239,230,.5);background:#0f1011;color:#f1efe6}" +
     "label{margin-right:6px}.msg{color:#f4d35e;min-height:1.5em}" +
     ".beth{color:#e8675e}.nick{color:#6aa8ea}.zoe{color:#f290cf}.evan{color:#7acb7b}.yoshi{color:#b98a58}";
-
-  function fontFace() {
-    return window.JSC && JSC.chalkFont
-      ? "@font-face{font-family:'Cabin Sketch';src:url(" + JSC.chalkFont + ") format('woff2');font-weight:700}"
-      : "";
-  }
 
   let counter = 0;
 
@@ -613,7 +607,7 @@ window.JSC = window.JSC || {};
     // even when your code has a SyntaxError and never runs.
     const prefix =
       "<!DOCTYPE html><html><head><meta charset=\"utf-8\">" + CSP_META + "<style>" + BASE_STYLE +
-      (opts.html ? fontFace() + HQ_STYLE : "") + (opts.css || "") + "</style>\n" +
+      (opts.html ? HQ_STYLE : "") + (opts.css || "") + "</style>\n" +
       (files ? "<script type=\"importmap\">" + jsonForScript({ imports: moduleUrls(files) }) + "<\/script>" : "") +
       "<script>window.__jscOffset=__OFFSET__;" + escapeForScript(boot) + "<\/script>\n" +
       "</head><body>\n" + (opts.html || "") + "\n" +

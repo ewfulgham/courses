@@ -95,7 +95,6 @@ Only one course is loaded at a time. Lesson files register themselves into one g
 ## Vendor
 
 - CodeMirror 5.65.21 (MIT), with its JavaScript and Python modes
-- Cabin Sketch font (OFL)
 - Pyodide 314.0.8 (Python 3.14.2, MPL-2.0), from `https://cdn.jsdelivr.net/pyodide/v314.0.8/full/`:
   `pyodide.mjs`, `pyodide.asm.mjs`, `pyodide.asm.wasm`, `python_stdlib.zip`, `pyodide-lock.json` (about 13.5 MB)
 

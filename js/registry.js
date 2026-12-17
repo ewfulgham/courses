@@ -36,7 +36,6 @@ JSC.registry = [
     isLog: function (e) { return !/^Uncaught /.test(e.text); },
     scripts: [
       "vendor/codemirror-5.65.21/javascript.js",
-      "vendor/fonts/cabin-sketch-700-dataurl.js",
       "courses/javascript/outline.js",
       "courses/javascript/lessons/unit1.js",
       "courses/javascript/lessons/unit2.js",
